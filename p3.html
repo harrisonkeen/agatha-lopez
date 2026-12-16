@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Agatha Lopez</title>
+<meta name="description" content="Agatha Lopez: Filipina-Canadian actor in Vancouver and Los Angeles. Film, TV, commercials and vertical series.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/spot-black-hero.webp">
+<!-- Package 3 · The Takedown. After lemo-opuscar's spy-titles style (a late-50s/60s cut-paper title sequence):
+     four flat inks (ink black, paper cream, hot red, mustard), hand-cut edges, a 30° diagonal that splits the hero and
+     assembles her name, credits set as the architecture. Red = clickables only (plus the one dot in the title).
+     Her own photos stay at full colour; the hero is her spotlight shot, whose wall shadow is the silhouette. -->
+<style>
+  :root {
+    --ink: #080707; --ink2: #1d1916; --paper: #efe3c8; --paper2: #dccfae; --hot: #d62a1e; --hot-d: #a91e15;
+    --mus: #e2a52b; --mus2: #c4891a; --gutter: clamp(20px, 5vw, 72px);
+    --cut: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--ink); }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 400 17px/1.55 'Work Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  .lg { font-family: 'League Gothic', 'Oswald', Impact, sans-serif; font-weight: 400; letter-spacing: .01em; text-transform: uppercase; line-height: .86; }
+  .cut-l { display: inline-block; }
+
+  /* Paper: one sheet multiplied over each ground (fibres + mottling), never a repeating tile. */
+  .paper { position: relative; isolation: isolate; }
+  .paper::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url(assets/bg/paper.webp) center / 100% 100% no-repeat; mix-blend-mode: multiply; opacity: .55; }
+  .paper.dark::after { mix-blend-mode: screen; opacity: .07; }
+
+  /* Clickables: red cut-paper chips with a paper shadow, the only full-strength red on the page. */
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px 12px; background: var(--hot); color: var(--paper); text-decoration: none;
+    font: 400 22px/1 'League Gothic', Impact, sans-serif; letter-spacing: .06em; text-transform: uppercase; clip-path: polygon(0 3%, 99% 0, 100% 96%, 1% 100%);
+    filter: drop-shadow(3px 4px 0 rgba(0,0,0,.35)); transition: transform .18s, background .18s; }
+  .chip:hover { background: var(--hot-d); transform: translate(-1px, -2px); }
+  .chip.ghost { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 2px var(--paper); clip-path: none; filter: none; }
+  .chip.ghost:hover { background: var(--paper); color: var(--ink); }
+
+  /* ---------- Nav ---------- */
+  .nav { position: absolute; z-index: 20; top: calc(18px + env(safe-area-inset-top)); left: var(--gutter); right: var(--gutter); display: flex; justify-content: flex-end; gap: 26px; }
+  .nav a { font: 400 21px/1 'League Gothic', Impact, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--paper); padding: 8px 2px; }
+  .nav a:hover { color: var(--mus); }
+  .nav a.bk { color: var(--hot); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 560px; overflow: hidden; background: var(--ink); }
+  .hero .photo { position: absolute; z-index: 1; right: 0; top: 0; height: 100%; aspect-ratio: 1440 / 1796; max-width: 64%; }
+  .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  /* the spotlight comes up: an iris opens on her (light grows from a point, never flashes on) */
+  .hero .photo img { clip-path: circle(0% at 56% 46%); animation: iris 1.5s cubic-bezier(.3,.7,.2,1) .25s forwards; }
+  @keyframes iris { to { clip-path: circle(80% at 56% 46%); } }
+  /* the 30° wound: a mustard band cut on the diagonal behind the title */
+  .band { position: absolute; z-index: 0; left: -10%; top: 60%; width: 62%; height: 15%; background: var(--mus); transform: rotate(-30deg) translateX(-120%); transform-origin: 0 50%;
+    clip-path: polygon(0 6%, 100% 0, 93% 100%, .3% 100%); animation: band .7s cubic-bezier(.6,0,.2,1) .05s forwards; }
+  @keyframes band { to { transform: rotate(-30deg) translateX(0); } }
+  .titles { position: absolute; z-index: 3; left: var(--gutter); bottom: calc(15% + env(safe-area-inset-bottom)); width: min(52vw, 760px); }
+  .t-wrap { position: relative; }
+  .t-wrap h1, .t-wrap .ghost-t { margin: 0; font-size: clamp(84px, 13.2vw, 232px); color: var(--paper); filter: drop-shadow(4px 5px 0 rgba(0,0,0,.55)); }
+  .t-wrap h1 span, .t-wrap .ghost-t span { display: block; }
+  .t-wrap h1 .dot, .t-wrap .ghost-t .dot { display: inline; color: var(--hot); }
+  /* the title is cut into slices along 30° lines; each flies in along its own cut and locks (ag3 JS sets clip + --dx/--dy) */
+  .t-wrap .slice { position: absolute; inset: 0; }
+  .t-wrap .slice:not(.s0) { pointer-events: none; }
+  .t-wrap.go .slice { animation: fly .62s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 55ms + 80ms); }
+  .t-wrap .sizer { visibility: hidden; }
+  @keyframes fly { from { transform: translate(var(--dx), var(--dy)); } to { transform: none; } }
+  .credit { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; font: 400 clamp(20px, 1.7vw, 26px)/1 'League Gothic', Impact, sans-serif; letter-spacing: .1em; color: var(--mus); text-transform: uppercase; opacity: 0; animation: up .5s ease .95s forwards; }
+  .credit b { font-weight: 400; color: var(--paper); }
+  .hero-links { display: flex; gap: 12px; margin-top: 22px; opacity: 0; animation: up .5s ease 1.1s forwards; }
+  .hero-links .chip { font-size: 19px; padding: 10px 16px 9px; }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .hero-edge { position: absolute; z-index: 4; left: 0; right: 0; bottom: -1px; height: 7vw; max-height: 90px; background: var(--mus); clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+
+  /* ---------- Sections: each scene its own ground; tops cut on a shallow diagonal ---------- */
+  section { position: relative; padding: clamp(70px, 9vw, 130px) var(--gutter); }
+  .h2 { margin: 0 0 clamp(28px, 4vw, 48px); font-size: clamp(64px, 9vw, 150px); }
+
+  /* Now playing */
+  #reel { background: var(--mus); color: var(--ink); padding-top: clamp(40px, 5vw, 70px); }
+  #reel .h2 { color: var(--ink); }
+  .reel-grid { position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); align-items: start; }
+  .player { position: relative; background: var(--ink); padding: 12px; transform: rotate(-1.2deg); clip-path: polygon(0 1%, 100% 0, 99.7% 100%, .4% 99%); filter: drop-shadow(6px 8px 0 rgba(0,0,0,.28)); }
+  .player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .player-frame video, .player-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .player-frame video { object-fit: contain; background: #000; }
+  .player-start { position: absolute; inset: 0; border: 0; padding: 0; background: #000; cursor: pointer; }
+  .player-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 13px 20px;
+    background: var(--hot); color: var(--paper); font: 400 28px/1 'League Gothic', Impact, sans-serif; letter-spacing: .08em; text-transform: uppercase; clip-path: polygon(0 4%, 99% 0, 100% 95%, 1% 100%); transition: background .18s; }
+  .player-btn i { width: 0; height: 0; border-left: 17px solid currentColor; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+  .player-start:hover .player-btn { background: var(--hot-d); }
+  .player-now { margin: 12px 4px 0; font: 400 22px/1 'League Gothic', Impact, sans-serif; letter-spacing: .08em; color: var(--paper); text-transform: uppercase; }
+  .player-now::before { content: 'Now playing · '; color: var(--mus); }
+  .tickets { display: grid; gap: 14px; }
+  .ticket { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: center; text-align: left; width: 100%; padding: 10px 14px 10px 10px; border: 0; cursor: pointer;
+    background: var(--paper); color: var(--ink); clip-path: polygon(0 3%, 100% 0, 99.5% 97%, .5% 100%); filter: drop-shadow(4px 5px 0 rgba(0,0,0,.22)); transition: transform .18s, background .18s; font: inherit; }
+  .ticket:nth-child(even) { transform: rotate(.8deg); } .ticket:nth-child(odd) { transform: rotate(-.6deg); }
+  .ticket:hover { transform: translateX(-4px) rotate(0); }
+  .ticket img { width: 88px; aspect-ratio: 16 / 10; object-fit: cover; }
+  .ticket b { display: block; font: 400 31px/.95 'League Gothic', Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+  .ticket span { display: block; margin-top: 4px; font-size: 14px; color: #4a3f33; }
+  .ticket .pl { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font: 600 12px/1 'Work Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--hot); }
+  .ticket .pl::before { content: ''; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .ticket.on { background: var(--ink); color: var(--paper); }
+  .ticket.on span { color: var(--paper2); }
+  .ticket.on .pl { color: var(--mus); }
+  .ticket.on .pl::after { content: ' · now playing'; }
+
+
+  /* Follow (socials): two cut-paper cards on ink, each carrying its own pictures; the whole card is the link */
+  #follow { background: var(--ink); clip-path: polygon(0 0, 100% 5vw, 100% 100%, 0 100%); margin-top: -5vw; padding-top: calc(5vw + clamp(60px, 7vw, 110px)); padding-bottom: calc(5vw + clamp(70px, 8vw, 120px)); }
+  #follow .h2 { color: var(--paper); }
+  .follow { position: relative; z-index: 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 60px); }
+  .fcard { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 22px; padding: clamp(20px, 2.4vw, 32px); text-decoration: none; color: var(--ink);
+    clip-path: polygon(0 2%, 100% 0, 99.4% 100%, .6% 98.5%); filter: drop-shadow(6px 8px 0 rgba(0,0,0,.4)); transition: transform .2s; }
+  .fcard.ig { background: var(--paper); transform: rotate(-1deg); }
+  .fcard.im { background: var(--mus); transform: rotate(.8deg); }
+  .fcard:hover { transform: rotate(0) translateY(-4px); }
+  .fan { position: relative; height: clamp(190px, 17vw, 260px); }
+  .fan img { position: absolute; bottom: 0; height: auto; padding: 6px; background: #fbf5e6; filter: drop-shadow(4px 5px 0 rgba(30,20,10,.25)); }
+  .ig .fan img { width: 36%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+  .ig .fan img:nth-child(1) { left: 2%; transform: rotate(-5deg); } .ig .fan img:nth-child(2) { left: 32%; z-index: 2; bottom: 10px; transform: rotate(1.5deg); } .ig .fan img:nth-child(3) { right: 2%; transform: rotate(5deg); }
+  .im .fan img { width: auto; max-width: 36%; }
+  .im .fan img:nth-child(1) { left: 4%; height: 92%; transform: rotate(-4deg); } .im .fan img:nth-child(2) { left: 33%; height: 70%; z-index: 2; bottom: 12px; transform: rotate(2deg); } .im .fan img:nth-child(3) { right: 4%; height: 100%; transform: rotate(4.5deg); }
+  .fcard b { display: block; font: 400 clamp(54px, 6vw, 92px)/.86 'League Gothic', Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+  .fcard span { display: block; margin: 8px 0 18px; font-size: 17px; font-weight: 500; color: #3c3229; }
+  .fcard .chip { pointer-events: none; }
+  .fcard:hover .chip { background: var(--hot-d); }
+
+  /* Photos: cream ground, cut-paper mounts on a staggered grid, bottoms flush */
+  #photos { background: var(--paper); color: var(--ink); clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); margin-top: -5vw; padding-top: calc(5vw + clamp(60px, 7vw, 110px)); }
+  #photos .h2 { color: var(--ink); }
+  .grid { position: relative; z-index: 6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+  .col { display: grid; gap: clamp(12px, 1.6vw, 24px); align-content: end; }
+  .mount { display: block; position: relative; padding: 7px; background: #fbf5e6; filter: drop-shadow(4px 5px 0 rgba(30,20,10,.22)); transition: transform .25s; }
+  .mount:hover { transform: translateY(-4px) rotate(-.4deg); }
+  .mount img { width: 100%; height: 100%; object-fit: cover; }
+  /* a stair along the hero's diagonal: tops rise left to right, bottoms flush (only the first photo's height changes) */
+  .grid { align-items: end; }
+  .col .mount:first-child { aspect-ratio: 1 / var(--h, 1.25); }
+  .col .mount:first-child img { object-position: 50% 18%; }
+  .col .mount:last-child { aspect-ratio: 4 / 5; }
+  .col:nth-child(1) { --h: .92; } .col:nth-child(2) { --h: 1.1; } .col:nth-child(3) { --h: 1.28; } .col:nth-child(4) { --h: 1.46; } .col:nth-child(5) { --h: 1.64; }
+  .col .mount:first-child > img { height: 100%; }
+
+  /* Credits: the end crawl, set as type on black */
+  #credits { background: var(--ink); clip-path: polygon(0 0, 100% 5vw, 100% 100%, 0 100%); margin-top: -5vw; padding-top: calc(5vw + clamp(60px, 7vw, 110px)); }
+  #credits .h2 { color: var(--paper); }
+  .crawl { position: relative; z-index: 6; columns: 2; column-gap: clamp(40px, 6vw, 110px); padding-bottom: 28px; border-bottom: 3px solid var(--mus); }
+  .crawl h3 { break-after: avoid; margin: 0 0 14px; font: 400 26px/1 'League Gothic', Impact, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--mus); }
+  .crawl ul { list-style: none; margin: 0 0 34px; padding: 0; }
+  .crawl li { break-inside: avoid; display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; padding: 10px 0; border-top: 1px solid rgba(239,227,200,.16); }
+  .crawl li b { font: 400 clamp(26px, 2.3vw, 34px)/.98 'League Gothic', Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+  .crawl li i { font-style: normal; align-self: end; font-size: 14px; color: var(--paper2); white-space: nowrap; }
+  .crawl li span { grid-column: 1 / -1; font-size: 15px; color: var(--paper2); }
+  .crawl li span em { font-style: normal; color: var(--paper); }
+  .note { position: relative; z-index: 6; margin: 18px 0 0; font-size: 14px; color: var(--paper2); }
+
+  /* Bookings: the final title card. Exactly one screen. */
+  #bookings { position: relative; height: max(var(--screen, 100svh), 600px); padding: 0; overflow: hidden; background: var(--paper); color: var(--ink);
+    clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); margin-top: -5vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .bk-photo { position: relative; z-index: 1; grid-column: 2; grid-row: 1; height: 100%; overflow: hidden; }
+  .bk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%); mask-image: linear-gradient(to right, transparent 0, #000 22%); }
+  .bk-copy { position: relative; z-index: 6; grid-column: 1; grid-row: 1; align-self: center; padding: 6vw var(--gutter) 90px; }
+  .bk-copy .h2 { margin-bottom: 26px; color: var(--ink); }
+  .bk-copy .h2 .red { color: var(--hot); }
+  .bk-copy p { margin: 0 0 22px; max-width: 30em; font-size: 18px; color: #3c3229; }
+  .bk-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .bk-copy .chip.ghost { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .bk-copy .chip.ghost:hover { background: var(--ink); color: var(--paper); }
+  .colophon { position: absolute; z-index: 7; left: var(--gutter); right: var(--gutter); bottom: calc(22px + env(safe-area-inset-bottom)); margin: 0; font-size: 13px; color: #4a3f33; }
+  .built-by { display: inline-block; font-size: 12px; letter-spacing: .02em; opacity: .85; padding-left: 12px; margin-left: 8px; border-left: 1px solid rgba(60,50,41,.35); }
+  .built-by a { color: inherit; text-underline-offset: 3px; }
+
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; z-index: 10000; background: rgba(8,7,7,.95); display: grid; place-items: center; }
+  .lb[hidden] { display: none; }
+  .lb img { max-width: 92vw; max-height: 88vh; object-fit: contain; border: 8px solid #fbf5e6; }
+  .lb button { position: absolute; background: none; border: 0; color: var(--paper); font-size: 44px; cursor: pointer; padding: 12px 18px; }
+  .lb-x { top: 10px; right: 10px; } .lb-p { left: 6px; top: 50%; transform: translateY(-50%); } .lb-n { right: 6px; top: 50%; transform: translateY(-50%); }
+
+  [data-in] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  [data-in].in { opacity: 1; transform: none; }
+
+  /* ---------- Tablet / phone ---------- */
+  @media (max-width: 1000px) {
+    .reel-grid { grid-template-columns: 1fr; }
+    .tickets { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col:nth-child(n+4) { display: none; }
+    .grid.more .col:nth-child(n+4) { display: grid; }
+  }
+  @media (max-width: 700px) {
+    .nav { justify-content: space-between; gap: 0; }
+    .nav a { font-size: 19px; padding: 12px 4px; }
+    .hero { min-height: 520px; }
+    .hero .photo { max-width: none; width: 100%; height: 66%; aspect-ratio: auto; }
+    .hero .photo img { object-position: 60% 28%; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+    .titles { width: auto; right: var(--gutter); bottom: calc(11% + env(safe-area-inset-bottom)); }
+    .t-wrap h1, .t-wrap .ghost-t { font-size: clamp(76px, 25vw, 120px); }
+    .band { top: 66%; height: 9%; width: 120%; }
+    .credit { font-size: 18px; margin-top: 12px; }
+    .hero-links { margin-top: 14px; }
+    .tickets { grid-template-columns: 1fr; }
+    .ticket b { font-size: 27px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col:nth-child(n+3) { display: none; }
+    .grid.more .col { display: grid; }
+    .crawl { columns: 1; }
+    .follow { grid-template-columns: 1fr; gap: 34px; }
+    .fan { height: 44vw; }
+    .fcard span { font-size: 16px; }
+    #bookings { grid-template-columns: 1fr; height: max(var(--screen, 100svh), var(--lvh, 100lvh), 560px); }
+    /* her head starts below the browser's see-through top bar (Firefox/Safari draw it over the page at the end) */
+    .bk-photo { grid-column: 1; align-self: start; position: relative; top: max(112px, 13%); height: calc(50% - max(112px, 13%) + 40px); }
+    .bk-copy .h2 { font-size: clamp(50px, 15vw, 64px); margin-bottom: 16px; }
+    .bk-photo img { object-position: 50% 12%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 130px, #000 74%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 130px, #000 74%, transparent); }
+    .bk-copy { grid-column: 1; align-self: end; padding: 0 var(--gutter) calc(118px + env(safe-area-inset-bottom)); }
+    .bk-copy p { font-size: 16px; margin-bottom: 16px; }
+    .colophon { bottom: calc(26px + env(safe-area-inset-bottom)); }
+    .built-by { display: block; margin: 6px 0 0; padding: 0; border: 0; }
+  }
+  .more-btn { display: none; }
+  @media (max-width: 1000px) { .more-btn { display: inline-flex; margin-top: 24px; position: relative; z-index: 6; } .grid.more + .more-btn { display: none; } }
+
+  @media (pointer: coarse) {
+    .nav a, .who .links a, .hero-links a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero .photo img { animation: none; clip-path: none; }
+    .band { animation: none; transform: rotate(-30deg); }
+    .t-wrap.go .slice { animation: none; }
+    .credit, .hero-links { animation: none; opacity: 1; }
+    [data-in] { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<script>
+  // Phones: pin the hero to the first screen height in px (in-app browsers resize svh as the toolbar hides).
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100lvh';
+    /* the whole physical screen in CSS px: Firefox/Chrome on iOS never grow lvh when their bars tuck away */
+    const full = () => { const a = screen.width || 0, b = screen.height || 0; return innerWidth > innerHeight ? Math.min(a, b) : Math.max(a, b); };
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px');
+      if (document.body) { document.body.append(probe); r.style.setProperty('--lvh', Math.max(innerHeight, probe.offsetHeight, full()) + 'px'); probe.remove(); } };
+    pin(); addEventListener('resize', pin); addEventListener('DOMContentLoaded', () => { w = 0; pin(); }); })();
+</script>
+</head>
+<body>
+
+<header class="hero paper dark" id="top">
+  <nav class="nav" aria-label="Sections"><a href="#reel">Reel</a><a href="#photos">Photos</a><a href="#credits">Credits</a><a href="#bookings" class="bk">Bookings</a></nav>
+  <div class="band" aria-hidden="true"></div>
+  <div class="photo"><img src="assets/photos/spot-black-hero.webp" srcset="assets/photos/spot-black-hero-800.webp 800w, assets/photos/spot-black-hero.webp 1440w" sizes="(max-width: 700px) 100vw, 64vw" width="1440" height="1796" alt="Agatha Lopez in a black dress in a spotlight, her shadow on the wall behind her" fetchpriority="high"></div>
+  <div class="titles">
+    <div class="t-wrap" id="title">
+      <h1 class="lg sizer"><span>Agatha</span><span>Lopez<span class="dot">.</span></span></h1>
+    </div>
+    <p class="credit"><b>Film</b><b>TV</b><b>Commercials</b><b>Verticals</b><span>Vancouver — Los Angeles</span></p>
+    <div class="hero-links"><a class="chip ghost" href="https://www.imdb.com/name/nm16933285/" rel="noopener" target="_blank">IMDb</a><a class="chip ghost" href="https://www.instagram.com/allaboutagathac/" rel="noopener" target="_blank">Instagram</a></div>
+  </div>
+  <div class="hero-edge" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="reel" class="paper">
+  <h2 class="lg h2" data-cut>Now playing</h2>
+  <div class="reel-grid">
+    <div class="player" data-in>
+      <div class="player-frame"></div>
+      <p class="player-now">The Takedown</p>
+    </div>
+    <div class="tickets">
+      <button class="ticket" data-play="assets/video/takedown.mp4" data-poster="assets/video/takedown.webp" data-title="The Takedown"><img src="assets/video/takedown-400.webp" alt="" loading="lazy" width="1280" height="720"><div><b>The Takedown</b><span>Fight scene · six-inch stilettos</span><em class="pl">Play</em></div></button>
+      <button class="ticket" data-play="assets/video/crawlers.mp4" data-poster="assets/video/crawlers.webp" data-title="Crawlers"><img src="assets/video/crawlers-400.webp" alt="" loading="lazy" width="1276" height="720"><div><b>Crawlers</b><span>Short film · dir. Tia Selinger</span><em class="pl">Play</em></div></button>
+      <button class="ticket" data-play="assets/video/kill-kill-love.mp4" data-poster="assets/video/kill-kill-love.webp" data-title="Kill Kill Love"><img src="assets/video/kill-kill-love-400.webp" alt="" loading="lazy" width="1280" height="720"><div><b>Kill Kill Love</b><span>Short film · as Margot Kane</span><em class="pl">Play</em></div></button>
+      <button class="ticket" data-play="assets/video/self-tape.mp4" data-poster="assets/video/self-tape.webp" data-title="Self-tape"><img src="assets/video/self-tape-400.webp" alt="" loading="lazy" width="1280" height="720"><div><b>Self-tape</b><span>Cut clips · Hotshots Self Taping</span><em class="pl">Play</em></div></button>
+    </div>
+  </div>
+</section>
+
+<section id="follow" class="paper dark">
+  <h2 class="lg h2" data-cut>Follow</h2>
+  <div class="follow">
+    <a class="fcard ig" href="https://www.instagram.com/allaboutagathac/" rel="noopener" target="_blank" data-in>
+      <div class="fan">
+        <img src="assets/photos/ig-chair-camo-400.webp" srcset="assets/photos/ig-chair-camo-400.webp 400w, assets/photos/ig-chair-camo-800.webp 800w" sizes="(max-width: 700px) 32vw, 16vw" width="800" height="1000" alt="Agatha Lopez on a clear chair in camouflage, from her Instagram" loading="lazy">
+        <img src="assets/photos/ig-corset-grey-400.webp" srcset="assets/photos/ig-corset-grey-400.webp 400w, assets/photos/ig-corset-grey-800.webp 800w" sizes="(max-width: 700px) 32vw, 16vw" width="800" height="1000" alt="Agatha Lopez in a black corset dress on grey, from her Instagram" loading="lazy">
+        <img src="assets/photos/ig-stool-tights-400.webp" srcset="assets/photos/ig-stool-tights-400.webp 400w, assets/photos/ig-stool-tights-800.webp 800w" sizes="(max-width: 700px) 32vw, 16vw" width="800" height="1000" alt="Agatha Lopez on a wooden stool in black, from her Instagram" loading="lazy">
+      </div>
+      <div><b>Instagram</b><span>@allaboutagathac</span><em class="chip">Follow on Instagram</em></div>
+    </a>
+    <a class="fcard im" href="https://www.imdb.com/name/nm16933285/" rel="noopener" target="_blank" data-in>
+      <div class="fan">
+        <img src="assets/posters/the-one-i-was-meant-to-marry-400.webp" width="400" height="533" alt="The One I Was Meant to Marry poster" loading="lazy">
+        <img src="assets/posters/cheated-on-me-so-i-stole-his-d-400.webp" width="400" height="400" alt="Cheated on Me, So I Stole His Dad poster" loading="lazy">
+        <img src="assets/posters/chatterbox-sweetheart-and-the--400.webp" width="400" height="631" alt="Chatterbox Sweetheart and the Silent CEO poster" loading="lazy">
+      </div>
+      <div><b>IMDb</b><span>Agatha Lopez</span><em class="chip">See IMDb</em></div>
+    </a>
+  </div>
+</section>
+
+<section id="photos" class="paper">
+  <h2 class="lg h2" data-cut>Photos</h2>
+  <div class="grid" id="grid">
+    <div class="col">
+      <a class="mount" href="assets/photos/bangs-headshot.webp" data-lb><img src="assets/photos/bangs-headshot-800.webp" srcset="assets/photos/bangs-headshot-400.webp 400w, assets/photos/bangs-headshot-800.webp 800w, assets/photos/bangs-headshot.webp 1440w" sizes="(max-width: 700px) 50vw, 20vw" width="1440" height="1800" loading="lazy" alt="Agatha Lopez headshot with bangs"></a>
+      <a class="mount" href="assets/photos/chair-step.webp" data-lb><img src="assets/photos/chair-step-800.webp" srcset="assets/photos/chair-step-400.webp 400w, assets/photos/chair-step-800.webp 800w, assets/photos/chair-step.webp 1440w" sizes="(max-width: 700px) 50vw, 20vw" width="1440" height="1724" loading="lazy" alt="Agatha Lopez in black, one foot on a chair"></a>
+    </div>
+    <div class="col">
+      <a class="mount" href="assets/photos/cutout-arm.webp" data-lb><img src="assets/photos/cutout-arm-800.webp" srcset="assets/photos/cutout-arm-400.webp 400w, assets/photos/cutout-arm-800.webp 800w, assets/photos/cutout-arm.webp 1440w" sizes="(max-width: 700px) 50vw, 20vw" width="1440" height="1921" loading="lazy" alt="Agatha Lopez, arm raised, in a black cut-out dress"></a>
+      <a class="mount" href="assets/photos/pink-collar.webp" data-lb><img src="assets/photos/pink-collar-800.webp" srcset="assets/photos/pink-collar-400.webp 400w, assets/photos/pink-collar-800.webp 800w, assets/photos/pink-collar.webp 1440w" sizes="(max-width: 700px) 50vw, 20vw" width="1440" height="1800" loading="lazy" alt="Agatha Lopez headshot in a pink check collar"></a>
+    </div>
+    <div class="col">
+      <a class="mount" href="assets/photos/blue-close.webp" data-lb><img src="assets/photos/blue-close-800.webp" srcset="assets/photos/blue-close-400.webp 400w, assets/photos/blue-close-800.webp 800w, assets/photos/blue-close.webp 1440w" sizes="(max-width: 1000px) 33vw, 20vw" width="1440" height="1920" loading="lazy" alt="Agatha Lopez in a pale blue top"></a>
+      <a class="mount" href="assets/photos/stool-black.webp" data-lb><img src="assets/photos/stool-black-800.webp" srcset="assets/photos/stool-black-400.webp 400w, assets/photos/stool-black-800.webp 800w, assets/photos/stool-black.webp 1440w" sizes="(max-width: 1000px) 33vw, 20vw" width="1440" height="1800" loading="lazy" alt="Agatha Lopez on a wooden stool in black"></a>
+    </div>
+    <div class="col">
+      <a class="mount" href="assets/photos/silver-set.webp" data-lb><img src="assets/photos/silver-set-800.webp" srcset="assets/photos/silver-set-400.webp 400w, assets/photos/silver-set-800.webp 800w, assets/photos/silver-set.webp 1440w" sizes="20vw" width="1440" height="1802" loading="lazy" alt="Agatha Lopez in a silver two-piece"></a>
+      <a class="mount" href="assets/photos/crouch-heels.webp" data-lb><img src="assets/photos/crouch-heels-800.webp" srcset="assets/photos/crouch-heels-400.webp 400w, assets/photos/crouch-heels-800.webp 800w, assets/photos/crouch-heels.webp 1440w" sizes="20vw" width="1440" height="1800" loading="lazy" alt="Agatha Lopez crouching in heels"></a>
+    </div>
+    <div class="col">
+      <a class="mount" href="assets/photos/black-side.webp" data-lb><img src="assets/photos/black-side-800.webp" srcset="assets/photos/black-side-400.webp 400w, assets/photos/black-side-800.webp 800w, assets/photos/black-side.webp 1440w" sizes="20vw" width="1440" height="1920" loading="lazy" alt="Agatha Lopez in profile in a black dress, hair to her waist"></a>
+      <a class="mount" href="assets/photos/kneel-leather.webp" data-lb><img src="assets/photos/kneel-leather-800.webp" srcset="assets/photos/kneel-leather-400.webp 400w, assets/photos/kneel-leather-800.webp 800w, assets/photos/kneel-leather.webp 1440w" sizes="20vw" width="1440" height="1440" loading="lazy" alt="Agatha Lopez kneeling in black leather"></a>
+    </div>
+  </div>
+  <button class="chip more-btn" type="button" onclick="document.getElementById('grid').classList.add('more')">More photos</button>
+</section>
+
+<section id="credits" class="paper dark">
+  <h2 class="lg h2" data-cut>Credits</h2>
+  <div class="crawl">
+    <h3>Series</h3>
+    <ul>
+      <li><b>School Spirits</b><i>2026</i><span><em>Simon's Birth Mother</em> · Paramount+ · season 3 finale</span></li>
+    </ul>
+    <h3>Short films</h3>
+    <ul>
+      <li><b>Kill Kill Love</b><i>2025</i><span><em>Margot Kane</em></span></li>
+      <li><b>Hybrid Theory</b><i>2025</i><span><em>Tara</em></span></li>
+      <li><b>Gap Year</b><i>2025</i><span><em>Emily</em></span></li>
+      <li><b>Crawlers</b><i></i><span>dir. Tia Selinger</span></li>
+      <li><b>The Takedown</b><i></i><span>fight scene</span></li>
+    </ul>
+    <h3>Vertical series</h3>
+    <ul>
+      <li><b>Your Loser Husband Is a Big Shot</b><i>2026</i><span><em>Guest</em></span></li>
+      <li><b>Cheated on Me, So I Stole His Dad</b><i>2026</i><span><em>Sales Clerk</em></span></li>
+      <li><b>The One I Was Meant to Marry</b><i>2026</i><span><em>Wedding Guest</em></span></li>
+      <li><b>Fallen Champion</b><i></i><span>DramaBox</span></li>
+      <li><b>An Heir Between Us</b><i>2025</i><span><em>Maid</em></span></li>
+      <li><b>After I Died, He Went Mad</b><i>2025</i><span><em>Woman</em></span></li>
+      <li><b>Dumped by a Cheater, Spoiled by a Billionaire</b><i>2025</i><span><em>Annie</em></span></li>
+      <li><b>Chatterbox Sweetheart and the Silent CEO</b><i>2025</i><span><em>Guest</em></span></li>
+      <li><b>Meet Your 18-Year-Young Great-Grandmother</b><i>2025</i><span><em>Researcher</em></span></li>
+      <li><b>Doormat No More: Toxic Ex Lick My Feet</b><i>2025</i><span><em>Cleaning Lady</em></span></li>
+      <li><b>My Sunset Love Affair with the Billionaire CEO</b><i>2025</i><span><em>Contestant B</em></span></li>
+    </ul>
+    <h3>Commercial</h3>
+    <ul>
+      <li><b>Vancity</b><i></i><span>credit union campaign</span></li>
+    </ul>
+  </div>
+</section>
+
+
+</main>
+
+<footer id="bookings" class="paper">
+  <div class="bk-photo"><img src="assets/photos/spot-red-800.webp" srcset="assets/photos/spot-red-400.webp 400w, assets/photos/spot-red-800.webp 800w, assets/photos/spot-red.webp 2000w" sizes="(max-width: 700px) 100vw, 50vw" width="2000" height="2502" loading="lazy" alt="Agatha Lopez in a red dress in a white spotlight"></div>
+  <div class="bk-copy">
+    <h2 class="lg h2" data-cut>Casting &amp; bookings<span class="red">.</span></h2>
+    <p>Based in Vancouver, working in Los Angeles. Message Agatha on Instagram for casting, auditions and bookings.</p>
+    <div class="bk-links"><a class="chip" href="https://www.instagram.com/allaboutagathac/" rel="noopener" target="_blank">Instagram · @allaboutagathac</a><a class="chip ghost" href="https://www.imdb.com/name/nm16933285/" rel="noopener" target="_blank">IMDb</a></div>
+  </div>
+  <p class="colophon">&copy; 2026 Agatha Lopez <span class="built-by">Built by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a></span></p>
+</footer>
+
+<script>
+/* P3 only: the title cut into 30° slices that fly in along their own cuts; headings re-cut letter by letter. */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // re-cut type: each letter gets a tiny rotation + baseline jitter (cut-paper letters, laid by hand)
+  document.querySelectorAll('[data-cut]').forEach(h => {
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(word => { if (!word) return; if (/^\s+$/.test(word)) { f.append(' '); return; }
+          const wd = document.createElement('span'); wd.style.whiteSpace = 'nowrap';   // letters never split a word across lines
+          [...word].forEach(ch => { const s = document.createElement('span'); s.className = 'cut-l'; s.textContent = ch;
+            s.style.transform = `translateY(${((rnd() - .5) * 4).toFixed(1)}px) rotate(${((rnd() - .5) * 2.4).toFixed(2)}deg)`; wd.append(s); });
+          f.append(wd); });
+        c.replaceWith(f); } else walk(c); });
+    walk(h);
+  });
+  const wrap = document.getElementById('title'), sizer = wrap.querySelector('.sizer');
+  const N = 5, slope = Math.tan(30 * Math.PI / 180);   // cut lines lean 30° off vertical
+  const build = () => {
+    wrap.querySelectorAll('.slice').forEach(s => s.remove());
+    const W = sizer.offsetWidth, H = sizer.offsetHeight, run = H * slope, step = (W + run) / N;
+    for (let i = 0; i < N; i++) {
+      const s = sizer.cloneNode(true); s.classList.remove('sizer'); s.classList.add('slice', 's' + i);
+      if (i) { s.setAttribute('aria-hidden', 'true'); s.removeAttribute('id'); s.outerHTML; }
+      const x0 = i * step - 2, x1 = (i + 1) * step + 2;  // top edge; bottom edge shifted left by `run`
+      s.style.clipPath = `polygon(${x0}px -40%, ${x1}px -40%, ${x1 - run * 1.8}px 140%, ${x0 - run * 1.8}px 140%)`;
+      const d = (i % 2 ? 1 : -1) * (H * 1.4 + 200);  // along the cut: down-left or up-right
+      s.style.setProperty('--dx', (-d * Math.sin(Math.PI / 6)).toFixed(0) + 'px');
+      s.style.setProperty('--dy', (d * Math.cos(Math.PI / 6)).toFixed(0) + 'px');
+      s.style.setProperty('--i', i);
+      if (i) { const t = document.createElement('div'); t.className = 'ghost-t lg slice s' + i; t.setAttribute('aria-hidden', 'true'); t.innerHTML = s.innerHTML; t.style.cssText = s.style.cssText; wrap.append(t); }
+      else wrap.append(s);
+    }
+  };
+  build();
+  if (!still) requestAnimationFrame(() => wrap.classList.add('go'));
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; build(); } });
+})();
+</script>
+<script src="assets/ag.js" defer></script>
+<script src="assets/picker.js" defer></script>
+</body>
+</html>
